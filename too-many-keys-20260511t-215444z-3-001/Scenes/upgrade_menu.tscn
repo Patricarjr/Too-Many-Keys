@@ -1,0 +1,196 @@
+[gd_scene format=3 uid="uid://cls5fnukurd0g"]
+
+[ext_resource type="Script" uid="uid://en07hah77kln" path="res://Scripts/canvas_layer.gd" id="1_ltp0x"]
+[ext_resource type="StyleBox" uid="uid://c174tvrt6uc0p" path="res://new_style_box_flat.tres" id="2_6gn5s"]
+[ext_resource type="Script" uid="uid://bjj1g43q5v6u6" path="res://Scripts/panel.gd" id="2_11363"]
+[ext_resource type="FontFile" uid="uid://cdj51v7ybbc64" path="res://Fonts/BebasNeue-Regular.ttf" id="4_f5dmy"]
+[ext_resource type="Texture2D" uid="uid://b1lkoh4shgns2" path="res://Assets/keyboard_key_empty__2_-removebg-preview.png" id="5_lhh40"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_le8vw"]
+bg_color = Color(0.11372549, 0.043137256, 0.11372549, 0.6901961)
+border_width_left = 50
+border_width_top = 50
+border_width_right = 50
+border_width_bottom = 50
+border_color = Color(0.8, 0.8, 0.8, 0)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+corner_detail = 19
+anti_aliasing_size = 0.01
+
+[sub_resource type="LabelSettings" id="LabelSettings_6gn5s"]
+font = ExtResource("4_f5dmy")
+font_size = 81
+
+[sub_resource type="LabelSettings" id="LabelSettings_2hr16"]
+font = ExtResource("4_f5dmy")
+font_size = 44
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2hr16"]
+bg_color = Color(11.708403, 11.708403, 11.708403, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lhh40"]
+font = ExtResource("4_f5dmy")
+font_size = 100
+
+[node name="UpgradeMenu" type="Node" unique_id=247538459]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=226227882]
+script = ExtResource("1_ltp0x")
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=631187104]
+offset_right = 1728.0
+offset_bottom = 972.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_le8vw")
+
+[node name="Panel" type="Panel" parent="CanvasLayer/Panel" unique_id=1577583057]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 49.0
+offset_right = 605.0
+offset_bottom = 920.6868
+theme_override_styles/panel = ExtResource("2_6gn5s")
+script = ExtResource("2_11363")
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel/Panel" unique_id=1017892000]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 86.0
+offset_right = 489.0
+offset_bottom = 177.0
+text = "Heavy Shot"
+label_settings = SubResource("LabelSettings_6gn5s")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="CanvasLayer/Panel/Panel" unique_id=637138680]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 398.0
+offset_right = 489.0
+offset_bottom = 829.0
+text = "Shoot a strong shot,
+instantly kills most
+non-boss enemies
+
+Recoil - High
+Power - High
+COoldown - Long"
+label_settings = SubResource("LabelSettings_2hr16")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel2" type="Panel" parent="CanvasLayer/Panel" unique_id=1048904676]
+layout_mode = 0
+offset_left = 583.0
+offset_top = 49.0
+offset_right = 1143.0
+offset_bottom = 920.6868
+theme_override_styles/panel = ExtResource("2_6gn5s")
+
+[node name="Label2" type="Label" parent="CanvasLayer/Panel/Panel2" unique_id=1139968438]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 86.0
+offset_right = 501.0
+offset_bottom = 177.0
+text = "Multishot"
+label_settings = SubResource("LabelSettings_6gn5s")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel3" type="Panel" parent="CanvasLayer/Panel" unique_id=1680607836]
+layout_mode = 0
+offset_left = 1120.0
+offset_top = 49.0
+offset_right = 1666.0
+offset_bottom = 920.6868
+theme_override_styles/panel = ExtResource("2_6gn5s")
+
+[node name="Label3" type="Label" parent="CanvasLayer/Panel/Panel3" unique_id=1270022762]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 86.0
+offset_right = 492.0
+offset_bottom = 177.0
+text = "Recoil"
+label_settings = SubResource("LabelSettings_6gn5s")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Key1" type="Node2D" parent="CanvasLayer/Panel" unique_id=1623144141]
+position = Vector2(325, 512)
+
+[node name="Panel4" type="Panel" parent="CanvasLayer/Panel/Key1" unique_id=2127715197]
+offset_left = -78.0
+offset_top = -249.00002
+offset_right = 83.0
+offset_bottom = -86.98743
+theme_override_styles/panel = SubResource("StyleBoxFlat_2hr16")
+
+[node name="KeyboardKeyEmpty2RemovebgPreview" type="Sprite2D" parent="CanvasLayer/Panel/Key1" unique_id=992858372]
+position = Vector2(1.0000305, -164.00003)
+scale = Vector2(0.522, 0.522)
+texture = ExtResource("5_lhh40")
+
+[node name="Label" type="Label" parent="CanvasLayer/Panel/Key1" unique_id=2052575794]
+offset_left = -47.0
+offset_top = -228.0
+offset_right = 48.0
+offset_bottom = -108.0
+text = "A"
+label_settings = SubResource("LabelSettings_lhh40")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Key2" type="Node2D" parent="CanvasLayer/Panel" unique_id=917926814]
+position = Vector2(325, 512)
+
+[node name="Panel4" type="Panel" parent="CanvasLayer/Panel/Key2" unique_id=1353172129]
+offset_left = 457.99997
+offset_top = -249.00006
+offset_right = 619.0
+offset_bottom = -86.98747
+theme_override_styles/panel = SubResource("StyleBoxFlat_2hr16")
+
+[node name="KeyboardKeyEmpty2RemovebgPreview" type="Sprite2D" parent="CanvasLayer/Panel/Key2" unique_id=1272588248]
+position = Vector2(537, -164.00006)
+scale = Vector2(0.522, 0.522)
+texture = ExtResource("5_lhh40")
+
+[node name="Label2" type="Label" parent="CanvasLayer/Panel/Key2" unique_id=218582543]
+offset_left = 489.0
+offset_top = -228.0
+offset_right = 584.0
+offset_bottom = -108.0
+text = "F"
+label_settings = SubResource("LabelSettings_lhh40")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Key3" type="Node2D" parent="CanvasLayer/Panel" unique_id=1663647510]
+position = Vector2(325, 512)
+
+[node name="Panel4" type="Panel" parent="CanvasLayer/Panel/Key3" unique_id=1069048129]
+offset_left = 985.0
+offset_top = -249.00006
+offset_right = 1146.0
+offset_bottom = -86.98747
+theme_override_styles/panel = SubResource("StyleBoxFlat_2hr16")
+
+[node name="KeyboardKeyEmpty2RemovebgPreview" type="Sprite2D" parent="CanvasLayer/Panel/Key3" unique_id=1465451016]
+position = Vector2(1064, -164.00006)
+scale = Vector2(0.522, 0.522)
+texture = ExtResource("5_lhh40")
+
+[node name="Label3" type="Label" parent="CanvasLayer/Panel/Key3" unique_id=229705133]
+offset_left = 1017.0
+offset_top = -228.0
+offset_right = 1112.0
+offset_bottom = -108.0
+text = "G"
+label_settings = SubResource("LabelSettings_lhh40")
+horizontal_alignment = 1
+vertical_alignment = 1

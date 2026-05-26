@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://cm4uwuugs0och"]
+
+[ext_resource type="PackedScene" uid="uid://bxd341lx4q2gv" path="res://Scenes/player.tscn" id="1_q71w6"]
+[ext_resource type="Script" path="res://Scripts/background.gd" id="2_ji2wd"]
+[ext_resource type="PackedScene" uid="uid://bqhnsw5jyfkd7" path="res://Scenes/bullet.tscn" id="3_o2voy"]
+
+[node name="Game" type="Node2D"]
+
+[node name="Background" type="Node2D" parent="."]
+script = ExtResource("2_ji2wd")
+
+[node name="Player" parent="." instance=ExtResource("1_q71w6")]
+position = Vector2(576, 324)
+
+[node name="Bullet" parent="." instance=ExtResource("3_o2voy")]
+
+[node name="Globals" type="Node" parent="."]

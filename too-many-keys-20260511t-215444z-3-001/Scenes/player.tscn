@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://bxd341lx4q2gv"]
+
+[ext_resource type="Script" uid="uid://de6621ms5w57h" path="res://Scripts/player.gd" id="1_aoxjg"]
+[ext_resource type="Texture2D" uid="uid://dhhjex7s55355" path="res://Assets/Player.png" id="1_vyfq1"]
+[ext_resource type="Texture2D" uid="uid://d4c1nkrsp7f1h" path="res://Assets/Gun.png" id="2_yv5pv"]
+[ext_resource type="Script" uid="uid://c0rw5t80ul2re" path="res://Scripts/bullet_spawner.gd" id="4_me3qu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c5ywa"]
+radius = 37.0135
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_amn8v"]
+bg_color = Color(0.164706, 0.172549, 0.188235, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ulx2h"]
+bg_color = Color(0.203922, 0.827451, 0.6, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vgqql"]
+bg_color = Color(0.30544624, 0.30544624, 0.3054461, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fkybt"]
+bg_color = Color(3.272891e-05, 0.50413114, 0.9927531, 1)
+
+[node name="Player" type="Node2D" unique_id=276344877]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=2001130080]
+script = ExtResource("1_aoxjg")
+
+[node name="Player" type="Sprite2D" parent="CharacterBody2D" unique_id=724902405]
+scale = Vector2(0.109875, 0.109875)
+texture = ExtResource("1_vyfq1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=2143270772]
+shape = SubResource("CircleShape2D_c5ywa")
+one_way_collision_margin = 0.0
+
+[node name="Gun" type="Sprite2D" parent="CharacterBody2D" unique_id=488088431]
+position = Vector2(77, -1.1921e-07)
+rotation = 1.5708
+scale = Vector2(0.092875, 0.092875)
+texture = ExtResource("2_yv5pv")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D" unique_id=297509581]
+position_smoothing_enabled = true
+
+[node name="BulletSpawner" type="Node2D" parent="CharacterBody2D" unique_id=2030207568]
+position = Vector2(116, 0)
+script = ExtResource("4_me3qu")
+
+[node name="Area2D" type="Area2D" parent="CharacterBody2D" unique_id=1040707619]
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Area2D" unique_id=476367250]
+shape = SubResource("CircleShape2D_c5ywa")
+one_way_collision_margin = 0.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CharacterBody2D" unique_id=783767511]
+
+[node name="HealthBar" type="ProgressBar" parent="CharacterBody2D/CanvasLayer" unique_id=1204127275]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_top = 40.0
+offset_right = 250.0
+offset_bottom = 74.11
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_amn8v")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ulx2h")
+max_value = 3.0
+step = 1.0
+show_percentage = false
+
+[node name="ExpBar" type="ProgressBar" parent="CharacterBody2D/CanvasLayer" unique_id=2130581741]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_top = 102.0
+offset_right = 250.0
+offset_bottom = 136.11
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_vgqql")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fkybt")
+max_value = 3.0
+step = 1.0
+show_percentage = false
+
+[node name="BulletContainer" type="Node" parent="." unique_id=511056992]
+unique_name_in_owner = true
+
+[connection signal="area_entered" from="CharacterBody2D/Area2D" to="CharacterBody2D" method="_on_area_2d_area_entered"]

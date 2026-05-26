@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cm4uwuugs0och"]
+
+[ext_resource type="PackedScene" uid="uid://bxd341lx4q2gv" path="res://Scenes/player.tscn" id="1_q71w6"]
+[ext_resource type="Script" uid="uid://dymlw21ux6guy" path="res://Scripts/background.gd" id="2_ji2wd"]
+[ext_resource type="PackedScene" uid="uid://cls5fnukurd0g" path="res://Scenes/upgrade_menu.tscn" id="4_3dryh"]
+[ext_resource type="PackedScene" uid="uid://38iccy74ghmt" path="res://Scenes/enemy_spawner.tscn" id="4_81xah"]
+[ext_resource type="Script" uid="uid://bnw8h6b6jikjy" path="res://Scripts/globals.gd" id="5_wowpa"]
+
+[node name="Game" type="Node2D" unique_id=1976083463]
+script = ExtResource("2_ji2wd")
+
+[node name="EnemySpawner" parent="." unique_id=1314972662 instance=ExtResource("4_81xah")]
+
+[node name="Player" parent="." unique_id=309721124 instance=ExtResource("1_q71w6")]
+
+[node name="UpgradeMenu" parent="." unique_id=247538459 instance=ExtResource("4_3dryh")]
+
+[node name="Globals" type="Node" parent="." unique_id=805038364]
+script = ExtResource("5_wowpa")
